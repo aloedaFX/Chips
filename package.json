@@ -1,0 +1,35 @@
+{
+  "name": "snack-tracker-pwa",
+  "version": "1.0.0",
+  "description": "Progressive Web App for snack sellers to track instant payments, debtors, monthly sales, revenue, profit, and outstanding debt.",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server",
+    "serve": "python -m http.server 8000",
+    "build": "echo 'No build required for this PWA'",
+    "dev": "http-server -c-1 -o",
+    "test": "echo 'No tests configured'"
+  },
+  "keywords": [
+    "pwa",
+    "progressive-web-app",
+    "snack-seller",
+    "sales-tracker",
+    "debtor-tracker",
+    "business",
+    "mobile",
+    "offline"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/snack-tracker"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

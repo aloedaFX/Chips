@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Snack Sales & Debtor Tracker - Mobile business management app">
+    <meta name="theme-color" content="#22c55e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Snack Tracker">
+    <title>Snack Sales & Debtor Tracker</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%2322c55e' width='192' height='192'/><text x='50%' y='50%' font-size='80' fill='white' text-anchor='middle' dy='.3em' font-weight='bold'>$</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%2322c55e' width='180' height='180' rx='40'/><text x='50%' y='50%' font-size='70' fill='white' text-anchor='middle' dy='.3em' font-weight='bold'>$</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1 class="app-title">📊 Snack Tracker</h1>
+            <button id="settingsBtn" class="header-icon-btn" aria-label="Settings">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m2.12 2.12l4.24 4.24M1 12h6m6 0h6m-15.78 7.78l4.24-4.24m2.12-2.12l4.24-4.24"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Dashboard Section -->
+        <section id="dashboardSection" class="section active">
+            <div class="section-header">
+                <h2>Dashboard</h2>
+                <span class="date-display" id="dateDisplay"></span>
+            </div>
+
+            <div class="month-navigation" aria-label="Month navigation">
+                <button id="prevMonthBtn" class="month-nav-btn" type="button">← Prev</button>
+                <div class="month-display" id="selectedMonthDisplay">This Month</div>
+                <button id="nextMonthBtn" class="month-nav-btn" type="button">Next →</button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card stat-card-revenue">
+                    <div class="stat-label">Today's Revenue</div>
+                    <div class="stat-value" id="todayRevenue">₦0</div>
+                </div>
+
+                <div class="stat-card stat-card-monthly">
+                    <div class="stat-label">Monthly Revenue</div>
+                    <div class="stat-value" id="monthlyRevenue">₦0</div>
+                </div>
+
+                <div class="stat-card stat-card-profit">
+                    <div class="stat-label">Monthly Profit</div>
+                    <div class="stat-value" id="monthlyProfit">₦0</div>
+                </div>
+
+                <div class="stat-card stat-card-debt">
+                    <div class="stat-label">Outstanding Debt</div>
+                    <div class="stat-value" id="outstandingDebt">₦0</div>
+                </div>
+
+                <div class="stat-card stat-card-debtors">
+                    <div class="stat-label">Total Debtors</div>
+                    <div class="stat-value" id="totalDebtors">0</div>
+                </div>
+
+                <div class="stat-card stat-card-transactions">
+                    <div class="stat-label">Total Transactions</div>
+                    <div class="stat-value" id="totalTransactions">0</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button id="instantPaymentBtn" class="btn-action btn-success">
+                    <span class="btn-icon">✓</span>
+                    Instant Payment
+                </button>
+                <button id="debtorBtn" class="btn-action btn-danger">
+                    <span class="btn-icon">📋</span>
+                    Add Debtor
+                </button>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search customers...">
+            </div>
+
+            <!-- Monthly Report Card -->
+            <div class="report-card">
+                <h3>Monthly Report</h3>
+                <div class="report-grid">
+                    <div class="report-item">
+                        <span class="report-label">Units Sold</span>
+                        <span class="report-value" id="monthlyUnits">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">Avg Sale</span>
+                        <span class="report-value" id="avgSale">₦0</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">Avg Profit</span>
+                        <span class="report-value" id="avgProfit">₦0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Debtors Section -->
+        <section id="debtorsSection" class="section">
+            <div class="section-header">
+                <h2>Debtors List</h2>
+                <span class="badge-count" id="debtorCount">0</span>
+            </div>
+
+            <div id="debtorsContainer" class="table-container">
+                <div class="empty-state">
+                    <p>No debtors yet</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transactions Section -->
+        <section id="transactionsSection" class="section">
+            <div class="section-header">
+                <h2>Transaction History</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="paid">Paid</button>
+                    <button class="filter-btn" data-filter="owing">Owing</button>
+                </div>
+            </div>
+
+            <div id="transactionsContainer" class="table-container">
+                <div class="empty-state">
+                    <p>No transactions yet</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Export Section -->
+        <section class="section export-section">
+            <h3>Export Data</h3>
+            <div class="export-buttons">
+                <button id="exportCsvBtn" class="btn-secondary">
+                    📥 Export to CSV
+                </button>
+                <button id="printReportBtn" class="btn-secondary">
+                    🖨️ Print Report
+                </button>
+                <button id="clearCacheBtn" class="btn-secondary">
+                    🔄 Clear Cache
+                </button>
+                <button id="clearDataBtn" class="btn-danger-outline">
+                    🗑️ Clear All Data
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+        <button class="nav-tab active" data-section="dashboardSection">
+            <span class="nav-icon">📊</span>
+            Dashboard
+        </button>
+        <button class="nav-tab" data-section="debtorsSection">
+            <span class="nav-icon">📋</span>
+            Debtors
+        </button>
+        <button class="nav-tab" data-section="transactionsSection">
+            <span class="nav-icon">📝</span>
+            History
+        </button>
+    </nav>
+
+    <!-- Modals -->
+    <!-- Instant Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Instant Payment</h2>
+                <button class="modal-close" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="paymentCustomerName">Customer Name</label>
+                    <input type="text" id="paymentCustomerName" class="input-field" placeholder="Enter customer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentQuantity">Quantity Purchased</label>
+                    <input type="number" id="paymentQuantity" class="input-field" placeholder="0" min="1" required>
+                </div>
+
+                <div class="calculation-box">
+                    <div class="calc-item">
+                        <span class="calc-label">Unit Price:</span>
+                        <span class="calc-value" id="paymentUnitPrice">₦0</span>
+                    </div>
+                    <div class="calc-item">
+                        <span class="calc-label">Total Amount:</span>
+                        <span class="calc-value" id="paymentTotalAmount">₦0</span>
+                    </div>
+                    <div class="calc-item">
+                        <span class="calc-label">Profit Earned:</span>
+                        <span class="calc-value" id="paymentProfit">₦0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelPaymentBtn" class="btn-secondary">Cancel</button>
+                <button id="savePaymentBtn" class="btn-success">Save Sale</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Debtor Modal -->
+    <div id="debtorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Debtor</h2>
+                <button class="modal-close" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="debtorCustomerName">Customer Name</label>
+                    <input type="text" id="debtorCustomerName" class="input-field" placeholder="Enter customer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="debtorQuantity">Quantity Purchased</label>
+                    <input type="number" id="debtorQuantity" class="input-field" placeholder="0" min="1" required>
+                </div>
+
+                <div class="calculation-box">
+                    <div class="calc-item">
+                        <span class="calc-label">Amount Owed:</span>
+                        <span class="calc-value" id="debtorAmountOwed">₦0</span>
+                    </div>
+                    <div class="calc-item">
+                        <span class="calc-label">Profit Expected:</span>
+                        <span class="calc-value" id="debtorProfit">₦0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelDebtorBtn" class="btn-secondary">Cancel</button>
+                <button id="addDebtorBtn" class="btn-danger">Add Debtor</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="modal-close" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="snackName">Snack Name</label>
+                    <input type="text" id="snackName" class="input-field" placeholder="e.g., Puff Puff" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="costPrice">Total Cost for All Snacks (₦)</label>
+                    <input type="number" id="costPrice" class="input-field" placeholder="0" min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sellingPrice">Selling Price Per Unit (₦)</label>
+                    <input type="number" id="sellingPrice" class="input-field" placeholder="0" min="0" step="0.01" required>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>Profit After Break-even:</strong> <span id="profitPerUnit">₦0</span></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettingsBtn" class="btn-success">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay"></div>
+
+    <!-- Script -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
